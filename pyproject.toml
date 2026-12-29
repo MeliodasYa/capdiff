@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "capdiff"
+version = "0.1.0"
+description = "Algebraic Capability-Effect Diffing & Zero-Authority-Escalation Gate for AI Coding Agents (zero runtime deps, RFC 8032 Ed25519 Git attestation)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "MeliodasYa", email = "361158042+MeliodasYa@users.noreply.github.com"}
+]
+keywords = [
+    "ai-security",
+    "coding-agents",
+    "capability-security",
+    "algebraic-effects",
+    "call-graph",
+    "ed25519",
+    "git-security",
+    "sarif",
+    "reward-hacking",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+capdiff = "capdiff.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/MeliodasYa/capdiff"
+Repository = "https://github.com/MeliodasYa/capdiff"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

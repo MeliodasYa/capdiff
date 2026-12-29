@@ -1,0 +1,33 @@
+# Copy this template to .github/workflows/capdiff.yml to enable PR capability gating and SARIF upload.
+name: CapDiff Authority Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  capdiff-gate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CapDiff (zero runtime dependencies)
+        run: pip install -e .
+      - name: Run Algebraic Capability-Effect Gate
+        run: |
+          capdiff check --base "${{ github.event.pull_request.base.sha || 'HEAD~1' }}" --head HEAD --format sarif > capdiff.sarif
+          capdiff check --base "${{ github.event.pull_request.base.sha || 'HEAD~1' }}" --head HEAD --format markdown
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: capdiff.sarif
